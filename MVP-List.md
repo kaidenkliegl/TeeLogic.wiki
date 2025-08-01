@@ -1,41 +1,50 @@
 ## Users
-* Users should be able to register and log in.
+* Staff Admins should be able to create an account.
 
-* Users should be able to view their profile information.
+* Staff admins should be able to login to their accounts.
 
-* Users should be able to view their upcoming and past bookings.
+* Staff admins should be able to view their profile information.
 
-## Courses
-System should support multiple courses.
+* Staff Admins should be able to edit there account information. 
 
-* Each course has one assigned admin (golf pro) who can manage that course only.
+## Golfers 
+* Admins should be able to create a new golfer. Either a guest or a member. 
 
-* Golf pro admins should be able to view their assigned course details.
+* Admins should be able to add a golfer to a tee time by typing in their name or the phone number.
 
-* Golf pro admins should be able to update details of their course.
+* Admins should be able to delete a golfer or put inactive mode on. 
+
+* Admins should be able to edit a golfers profile info.
 
 ## Tee Times
-* Golf pro admins should be able to create tee times for their assigned course.
+* Golf pro admins should be able to create tee times.
 
-* Users should be able to view available tee times by course and date.
-
-* Golf pro admins should be able to update or delete tee times only for their course.
+* Golf pro admins should be able to update or delete tee times.
 
 * Tee times should show current bookings and max players.
 
-## Bookings
-* Users should be able to book an available tee time.
 
-* Users should be able to cancel their own bookings.
+## Reservations
+* Admins should be able to book an available tee time.
 
-* Users should be able to view their bookings.
+* Admins should be able to cancel a reservation.
 
-* Golf pro admins should be able to view all bookings for tee times on their course.
+* Admins should be able to view all reservation for tee times.
+
+## Pricings
+* Admins should be able to create a new price button with the name and price.
+* Admins should be able to delete a price button. 
+
+* Admins should be able to assign a price to a reservation
+
+* Admins should be able to change the price or name on each button. 
+
+* Admins should be able to change a assigned price for a reservation to another price. 
 
 ## Tee Sheet Notes
 * Golf pro admins should be able to add, view, edit, and delete internal notes for tee times on their course.
 
-Bonus: Course Admin Panel
+## Course Admin Panel
 * Golf pro admins have a dashboard limited to their course’s management (tee times, bookings, notes).
 
 * No global admin functionality; admins cannot manage other courses or users outside their assigned course.
