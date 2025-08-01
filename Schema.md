@@ -34,5 +34,40 @@ created_at | datetime | Created timestamp
 
 ## Reservation
 
+Field | Type | Description
+-- | -- | --
+id | integer | Primary key
+tee_time_id | integer | Foreign key to TeeTime
+golfer_id | integer | Foreign key to Golfer
+status | string | e.g., "confirmed", "canceled"
+created_at | datetime | When reservation was made
+
+
+
+
+## Note
+
+Field | Type | Description
+-- | -- | --
+id | integer | Primary key
+content | text | Staff-only internal note
+author_id | integer | Foreign key to User
+reservation_id | integer | Foreign key to Reservation
+created_at | datetime | Timestamp when note was added
+
+
+## Pricing
+
+Field | Type | Description
+-- | -- | --
+id | integer | Primary key
+title: strig
+day_of_week | string | e.g., "Monday", "Saturday, anyday
+time_range | string | e.g., "06:00-10:00"
+user_type | string | e.g., "member", "guest"
+price | decimal | Price override for this window/type
+
+
+
 
 
