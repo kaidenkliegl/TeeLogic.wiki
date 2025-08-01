@@ -1,39 +1,41 @@
 # User Stories
----
-## Authentication
-* As a new user, I want to sign up with my email and password so that I can create an account and start booking tee times.
 
-* As a returning user, I want to log in with my email and password so that I can access my bookings and profile.
+## Authentication & Profiles
+* As a golf pro admin, I want to create guest golfer profiles with minimal info (name, phone) so that I can quickly add one-time players.
 
-* As a user, I want to log out so that my account is secure when I’m done.
+* As a golf pro admin, I want to upgrade guest golfers to registered accounts by adding more details (email, address, preferences) so that they can have a full profile and login capability.
 
-## Users
-* As a golfer, I want to view and update my profile information so that my contact details are current.
+* As a golf pro admin, I want to view all golfers (guests and registered) so I can manage player info in one place.
 
-* As a golf pro admin, I want to manage only my assigned course so that I can control tee times and bookings for my course.
+* As a registered golfer, I want to log in and update my profile details.
 
-## Courses
-* As a golf pro admin, I want to view details of my assigned course so that I can manage it effectively.
+## Golfers
+* As a golf pro admin, I want to search golfers by name or phone so I can find returning guests quickly.
 
-* As a golf pro admin, I want to update the course information to keep it accurate.
+* As a golf pro admin, I want to delete or deactivate golfer profiles when needed.
+
+* As a golf pro admin, I want to view detailed information about each golfer, including registration status and past play history.
 
 ## Tee Times
-* As a golf pro admin, I want to create tee times for my course so that golfers can book available slots.
+* As a golf pro admin, I want to create, update, and delete tee times for my course.
 
-* As a golfer, I want to view available tee times by course and date so that I can pick a convenient time to play.
+* As a golf pro admin, I want to see which golfers (guest or registered) have reservations for each tee time.
 
-* As a golf pro admin, I want to update or delete tee times for my course in case of schedule changes.
+## Reservations
+* As a golf pro admin, I want to create reservations for both guests and registered golfers.
 
-## Bookings
-* As a golfer, I want to book an available tee time so that I can play at my preferred time.
+* As a golf pro admin, I want to delete or update reservations as needed.
 
-* As a golfer, I want to view all my bookings so that I can manage my schedule.
+* As a golf pro admin, I want to assign pricing rules to reservations depending on golfer type and time.
 
-* As a golfer, I want to cancel a booking if my plans change.
+## Notes
+* As a golf pro admin, I want to add notes to golfers’ profiles and reservations for special instructions.
 
-* As a golf pro admin, I want to view all bookings for tee times on my course so that I can monitor player attendance.
+* As a golf pro admin, I want to edit or delete notes to keep information up to date.
 
-## Tee Sheet Notes
-* As a golf pro admin, I want to add notes to tee times on my course to record any special information or instructions.
+## Pricing
+* As a golf pro admin, I want to create and manage pricing rules based on day, time, and golfer type.
 
-* As a golf pro admin, I want to view, edit, or delete notes I created for tee times on my course.
+* As a golf pro admin, I want to assign pricing automatically when creating reservations.
+
+* As a golf pro admin, I want to see pricing details on reservation records.
