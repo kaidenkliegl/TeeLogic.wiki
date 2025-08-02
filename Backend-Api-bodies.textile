@@ -1,0 +1,315 @@
+h1. Golf Tee Time Reservation API
+
+h2. User
+
+h3. POST /auth/register or /auth/login
+```json
+{
+  "user": {
+    "id": 1,
+    "email": "user@example.com",
+    "name": "John Doe"
+  }
+}
+```
+
+h3. POST /auth/logout
+```json
+{
+  "message": "Successfully logged out"
+}
+```
+
+h3. GET /auth/me
+```json
+{
+  "user": {
+    "id": 1,
+    "email": "user@example.com",
+    "name": "John Doe"
+  }
+}
+```
+
+h2. Golfer
+
+h3. GET /golfers
+```json
+{
+  "golfers": [
+    {
+      "id": 42,
+      "name": "Jane Golfer",
+      "email": "jane@golf.com",
+      "phone": "555-1234",
+      "user_id": 1
+    }
+  ]
+}
+```
+
+h3. POST /golfers
+```json
+{
+  "golfer": {
+    "id": 43,
+    "name": "Mike Smith",
+    "email": "mike@golf.com",
+    "phone": "555-5678",
+    "user_id": 1
+  }
+}
+```
+
+h3. GET /golfers/:id
+```json
+{
+  "golfer": {
+    "id": 42,
+    "name": "Jane Golfer",
+    "email": "jane@golf.com",
+    "phone": "555-1234",
+    "user_id": 1
+  }
+}
+```
+
+h3. PUT /golfers/:id
+```json
+{
+  "golfer": {
+    "id": 42,
+    "name": "Jane Updated",
+    "email": "jane@golf.com",
+    "phone": "555-9999",
+    "user_id": 1
+  }
+}
+```
+
+h3. DELETE /golfers/:id
+```json
+{
+  "deleted": true
+}
+```
+
+h2. Tee Time
+
+h3. GET /tee-times
+```json
+{
+  "tee_times": [
+    {
+      "id": 10,
+      "start_time": "2025-08-02T08:00:00Z",
+      "course_id": 1,
+      "available_spots": 4,
+      "total_spots": 4
+    }
+  ]
+}
+```
+
+h3. POST /tee-times
+```json
+{
+  "tee_time": {
+    "id": 11,
+    "start_time": "2025-08-02T09:00:00Z",
+    "course_id": 1,
+    "available_spots": 4,
+    "total_spots": 4
+  }
+}
+```
+
+h3. GET /tee-times/:id
+```json
+{
+  "tee_time": {
+    "id": 10,
+    "start_time": "2025-08-02T08:00:00Z",
+    "course_id": 1,
+    "available_spots": 2,
+    "total_spots": 4
+  }
+}
+```
+
+h3. PUT /tee-times/:id
+```json
+{
+  "tee_time": {
+    "id": 10,
+    "start_time": "2025-08-02T08:30:00Z",
+    "course_id": 1,
+    "available_spots": 3,
+    "total_spots": 4
+  }
+}
+```
+
+h3. DELETE /tee-times/:id
+```json
+{
+  "deleted": true
+}
+```
+
+h2. Reservation
+
+h3. GET /reservations
+```json
+{
+  "reservations": [
+    {
+      "id": 101,
+      "user_id": 1,
+      "tee_time_id": 10,
+      "golfer_ids": [42, 43],
+      "status": "booked",
+      "price_total": 80.00
+    }
+  ]
+}
+```
+
+h3. POST /reservations
+```json
+{
+  "reservation": {
+    "id": 102,
+    "user_id": 1,
+    "tee_time_id": 11,
+    "golfer_ids": [44],
+    "status": "booked",
+    "price_total": 40.00
+  }
+}
+```
+
+h3. GET /reservations/:id
+```json
+{
+  "reservation": {
+    "id": 101,
+    "user_id": 1,
+    "tee_time_id": 10,
+    "status": "booked",
+    "price_total": 80.00,
+    "tee_time": {
+      "id": 10,
+      "start_time": "2025-08-02T08:00:00Z"
+    },
+    "golfers": [
+      { "id": 42, "name": "Jane Golfer" },
+      { "id": 43, "name": "Mike Smith" }
+    ]
+  }
+}
+```
+
+h3. PUT /reservations/:id
+```json
+{
+  "reservation": {
+    "id": 101,
+    "status": "updated",
+    "golfer_ids": [42]
+  }
+}
+```
+
+h3. DELETE /reservations/:id
+```json
+{
+  "deleted": true
+}
+```
+
+h2. Notes
+
+h3. GET /reservations/:id/notes
+```json
+{
+  "notes": [
+    {
+      "id": 1,
+      "reservation_id": 101,
+      "author": "Staff Member",
+      "content": "Checked in early",
+      "created_at": "2025-08-02T07:30:00Z"
+    }
+  ]
+}
+```
+
+h3. POST /reservations/:id/notes
+```json
+{
+  "note": {
+    "id": 2,
+    "reservation_id": 101,
+    "author": "Staff",
+    "content": "Requested refund",
+    "created_at": "2025-08-02T08:15:00Z"
+  }
+}
+```
+
+h3. PUT /notes/:noteId
+```json
+{
+  "note": {
+    "id": 2,
+    "content": "Updated note content"
+  }
+}
+```
+h3. DELETE /notes/:noteId
+```json
+{
+  "deleted": true
+}
+```
+
+h2. Pricing
+
+h3. GET /pricing
+```json
+{
+  "pricing": [
+    {
+      "id": 1,
+      "day_of_week": "Saturday",
+      "time_range": "06:00–12:00",
+      "rate_per_player": 40.00
+    }
+  ]
+}
+```
+
+h3. POST /pricing
+```json
+{
+  "pricing_rule": {
+    "id": 2,
+    "day_of_week": "Sunday",
+    "time_range": "12:00–18:00",
+    "rate_per_player": 35.00
+  }
+}
+```
+
+h3. GET /pricing/:id
+```json
+{
+  "pricing_rule": {
+    "id": 2,
+    "day_of_week": "Sunday",
+    "time_range": "12:00–18:00",
+    "rate_per_player": 35.00
+  }
+}
+```
